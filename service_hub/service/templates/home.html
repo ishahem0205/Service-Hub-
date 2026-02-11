@@ -1,0 +1,36 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+{% include "master/messages.html" %}
+
+<div class="welcome-hero">
+  <h1>Welcome to Service Hub, {{user.full_name}}!</h1>
+  <p>Your centralized platform for managing services and applications</p>
+</div>
+
+<div class="user-info-cards">
+  <div class="info-card">
+    <h4>Username</h4>
+    <p>{{user.username}}</p>
+  </div>
+  
+  <div class="info-card {% if user.user_types == 'admin' %}admin{% else %}user{% endif %}">
+    <h4>Account Type</h4>
+    <p>{{user.user_types|title}}</p>
+  </div>
+</div>
+
+<div class="quick-actions">
+  <h2>Quick Actions</h2>
+  <div class="action-grid">
+    <a href="{% url 'profile' %}" class="action-btn">View Profile</a>
+    <a href="{% url 'view' %}" class="action-btn">Browse Services</a>
+    <a href="{% url 'service' %}" class="action-btn">My Services</a>
+    {% if user.user_types == "admin" %}
+    <a href="{% url 'cate' %}" class="action-btn">Manage Categories</a>
+    {% endif %}
+    <a href="{% url 'apply' %}" class="action-btn">Applications</a>
+  </div>
+</div>
+
+{% endblock body %}

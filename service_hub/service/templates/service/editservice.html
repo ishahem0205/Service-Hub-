@@ -1,0 +1,62 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+{% include "master/messages.html" %}
+
+<div class="form-card">
+  <h2>{% if data.id %}Edit Service{% else %}Add New Service{% endif %}</h2>
+
+  <form action="" method="POST" enctype="multipart/form-data" class="form-container">
+    {% csrf_token %}
+
+    <div class="form-field">
+      <label for="title">Service Title</label>
+      <input type="text" id="title" name="title" value="{{data.title}}" placeholder="Enter service title..." required>
+    </div>
+
+    <div class="form-field">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" placeholder="Enter service description..." required>{{data.description}}</textarea>
+    </div>
+
+    <div class="form-field">
+      <label for="category">Category</label>
+      <select id="category" name="category" required>
+        <option value="">Select Category</option>
+        {% for i in Cate %}
+        <option value="{{i.id}}" {% if i.id == data.category.id %}selected{% endif %}>
+          {{i.name}} - {{i.description}}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label for="status">Status</label>
+      <select id="status" name="status" required>
+        <option value="">Select Status</option>
+        <option value="pending" {% if data.status == 'pending' %}selected{% endif %}>Pending</option>
+        <option value="inprogress" {% if data.status == 'inprogress' %}selected{% endif %}>In Progress</option>
+        <option value="complete" {% if data.status == 'complete' %}selected{% endif %}>Complete</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label for="image">Service Image</label>
+      <input type="file" id="image" name="image" accept="image/*">
+      {% if data.image %}
+      <div class="image-preview">
+        <img src="{{data.image.url}}" alt="Current Image">
+        <p>Current Image (Upload new to replace)</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="form-actions">
+      <input type="submit" value="{% if data.id %}Update Service{% else %}Create Service{% endif %}" class="form-submit">
+      <a href="{% url 'service' %}" class="form-cancel">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% endblock body %}

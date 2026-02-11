@@ -1,0 +1,35 @@
+{% extends "master/base.html" %}
+{% block body %}
+<!-- ===== INDIVIDUAL VIEW ===== -->
+        <div class="card">
+            <h2>Individual View</h2>
+
+            <div class="detail-row">
+                <div class="detail-label">Name:</div>
+                <div class="detail-value">{{data.name}}</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Description:</div>
+                <div class="detail-value">{{data.description}}</div>
+            </div>
+
+            {% comment %} <div class="detail-row">
+                <div class="detail-label">Status:</div>
+                <div class="detail-value">Active</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Description:</div>
+                <div class="detail-value">
+                    Sample user description goes here.
+                </div> {% endcomment %}
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
+
+{% endblock body %} 

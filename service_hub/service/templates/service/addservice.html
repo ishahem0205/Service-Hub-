@@ -1,0 +1,54 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+{% include "master/messages.html" %}
+
+<div class="form-card">
+  <h2>Add New Service</h2>
+
+  <form action="" method="POST" enctype="multipart/form-data" class="form-container">
+    {% csrf_token %}
+
+    <div class="form-field">
+      <label for="title">Service Title</label>
+      <input type="text" id="title" name="title" placeholder="Enter service title..." required>
+    </div>
+
+    <div class="form-field">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" placeholder="Describe your service in detail..." required></textarea>
+    </div>
+
+    <div class="form-field">
+      <label for="category">Category</label>
+      <select id="category" name="category" required>
+        <option value="">Select Category</option>
+        {% for i in data %}
+        <option value="{{i.id}}">{{i.name}} - {{i.description}}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label for="status">Status</label>
+      <select id="status" name="status" required>
+        <option value="">Select Status</option>
+        <option value="pending">Pending</option>
+        <option value="inprogress">In Progress</option>
+        <option value="complete">Complete</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label for="image">Service Image (Optional)</label>
+      <input type="file" id="image" name="image" accept="image/*">
+    </div>
+
+    <div class="form-actions">
+      <input type="submit" value="Create Service" class="form-submit">
+      <a href="{% url 'service' %}" class="form-cancel">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% endblock body %}

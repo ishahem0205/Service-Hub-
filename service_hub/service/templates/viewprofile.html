@@ -1,0 +1,693 @@
+{% extends "master/base.html" %} {% block body %}
+
+<style>
+  /* ===== Services Dashboard Styling ===== */
+  .dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+  }
+
+  /* ===== Page Header ===== */
+  .dashboard-header {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+
+  .dashboard-header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .user-info-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .user-info-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-left: 4px solid #3b82f6;
+  }
+
+  .user-info-card:nth-child(2) {
+    border-left-color: #10b981;
+  }
+
+  .user-info-card:nth-child(3) {
+    border-left-color: #8b5cf6;
+  }
+
+  .user-info-card:nth-child(4) {
+    border-left-color: #f59e0b;
+  }
+
+  .user-info-label {
+    font-size: 13px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .user-info-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  /* ===== Messages Styling ===== */
+  .messages-container {
+    margin-bottom: 30px;
+  }
+
+  .alert {
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+  }
+
+  .alert-success {
+    background: #d1fae5;
+    color: #065f46;
+    border-left: 4px solid #10b981;
+  }
+
+  .alert-error {
+    background: #fee2e2;
+    color: #dc2626;
+    border-left: 4px solid #ef4444;
+  }
+
+  .alert-info {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-left: 4px solid #3b82f6;
+  }
+
+  /* ===== Section Header ===== */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 40px 0 25px;
+    padding: 20px 0;
+    border-bottom: 2px solid #e2e8f0;
+  }
+
+  .section-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .section-subtitle {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  /* ===== Add Service Button ===== */
+  .btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(to right, #10b981, #34d399);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  }
+
+  .btn-add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+  }
+
+  /* ===== Table Container ===== */
+  .table-container {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 40px;
+  }
+
+  /* ===== Services Table ===== */
+  .services-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .services-table thead {
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+  }
+
+  .services-table th {
+    padding: 18px 16px;
+    text-align: left;
+    font-weight: 700;
+    color: #475569;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+
+  .services-table td {
+    padding: 16px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+    vertical-align: middle;
+  }
+
+  .services-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .services-table tr:hover {
+    background-color: #f8fafc;
+  }
+
+  /* ===== Table Cell Styling ===== */
+  .service-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid #e2e8f0;
+  }
+
+  .service-image-default {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 20px;
+    border: 2px solid #e2e8f0;
+  }
+
+  .service-title {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .service-description {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.4;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .service-category {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .service-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .status-active {
+    background: #d1fae5;
+    color: #065f46;
+  }
+
+  .status-inactive {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .status-pending {
+    background: #f3e8ff;
+    color: #6b21a8;
+  }
+
+  /* ===== Action Buttons ===== */
+  .action-buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-edit {
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+
+  .btn-edit:hover {
+    background: #bfdbfe;
+    transform: translateY(-2px);
+  }
+
+  .btn-delete {
+    background: #fee2e2;
+    color: #dc2626;
+  }
+
+  .btn-delete:hover {
+    background: #fecaca;
+    transform: translateY(-2px);
+  }
+
+  /* ===== Applications Table ===== */
+  .applications-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .applications-table thead {
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+  }
+
+  .applications-table th {
+    padding: 18px 16px;
+    text-align: left;
+    font-weight: 700;
+    color: #475569;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+
+  .applications-table td {
+    padding: 16px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+    vertical-align: middle;
+  }
+
+  /* ===== Application Styling ===== */
+  .application-post {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 15px;
+  }
+
+  .application-message {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.4;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .application-date {
+    color: #64748b;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(to right, #8b5cf6, #a78bfa);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+  }
+
+  .no-resume {
+    color: #94a3b8;
+    font-style: italic;
+    font-size: 13px;
+  }
+
+  /* ===== Empty State ===== */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #94a3b8;
+  }
+
+  .empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    color: #cbd5e1;
+  }
+
+  .empty-state h3 {
+    color: #64748b;
+    margin-bottom: 8px;
+  }
+
+  .empty-state p {
+    color: #94a3b8;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  /* ===== Responsive Design ===== */
+  @media (max-width: 992px) {
+    .user-info-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .dashboard-container {
+      padding: 20px 15px;
+    }
+
+    .user-info-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    .services-table,
+    .applications-table {
+      min-width: 800px;
+    }
+
+    .action-buttons {
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .btn-action {
+      width: 32px;
+      height: 32px;
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .dashboard-header h1 {
+      font-size: 24px;
+    }
+
+    .section-title {
+      font-size: 20px;
+    }
+
+    .user-info-card {
+      padding: 16px;
+    }
+
+    .btn-add {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+
+<div class="dashboard-container">
+  <!-- Dashboard Header -->
+  <div class="dashboard-header">
+    <h1>Services Management</h1>
+
+    <!-- Messages -->
+    <div class="messages-container">{% include "master/messages.html" %}</div>
+
+    <!-- User Information Cards -->
+    <div class="user-info-cards">
+      <div class="user-info-card">
+        <div class="user-info-label">Account Holder</div>
+        <div class="user-info-value">{{ user.full_name }}</div>
+      </div>
+
+      <div class="user-info-card">
+        <div class="user-info-label">Username</div>
+        <div class="user-info-value">@{{ user.username }}</div>
+      </div>
+
+      <div class="user-info-card">
+        <div class="user-info-label">Account Type</div>
+        <div class="user-info-value">{{ user.user_types|title }}</div>
+      </div>
+
+      <div class="user-info-card">
+        <div class="user-info-label">Email</div>
+        <div class="user-info-value">{{ user.email }}</div>
+      </div>
+    </div>
+  </div>
+
+  {% if user.user_types == "user" %}
+  <!-- Services Section for Users -->
+  <div class="section-header">
+    <div>
+      <div class="section-title">My Services</div>
+      <div class="section-subtitle">Manage all your created services</div>
+    </div>
+    <a href="{% url 'addservice' %}" class="btn-add">
+      <i class="fas fa-plus"></i> Add New Service
+    </a>
+  </div>
+
+  {% if profile %}
+  <div class="table-container">
+    <table class="services-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Image</th>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Posted By</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in profile %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>
+            {% if i.image %}
+            <img
+              src="{{ i.image.url }}"
+              alt="{{ i.title }}"
+              class="service-image"
+            />
+            {% else %}
+            <div class="service-image-default">
+              <i class="fas fa-image"></i>
+            </div>
+            {% endif %}
+          </td>
+          <td>
+            <div class="service-title">{{ i.title }}</div>
+          </td>
+          <td>
+            <div class="service-description">
+              {{ i.description|truncatechars:100 }}
+            </div>
+          </td>
+          <td>
+            <span class="service-category">{{ i.category }}</span>
+          </td>
+          <td>
+            <span class="service-status status-{{ i.status|lower }}">
+              <i class="fas fa-circle"></i> {{ i.status|title }}
+            </span>
+          </td>
+          <td>{{ i.user.full_name }}</td>
+          <td>
+            <div class="action-buttons">
+              <a
+                href="{% url 'editservice' i.id %}"
+                class="btn-action btn-edit"
+                title="Edit"
+              >
+                <i class="fas fa-edit"></i>
+              </a>
+              <a
+                href="{% url 'deleteservice' i.id %}"
+                class="btn-action btn-delete"
+                title="Delete"
+              >
+                <i class="fas fa-trash"></i>
+              </a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">
+      <i class="fas fa-cogs"></i>
+    </div>
+    <h3>No Services Created</h3>
+    <p>
+      You haven't created any services yet. Click "Add New Service" to get
+      started.
+    </p>
+  </div>
+  {% endif %} {% else %}
+  <!-- Applications Section for Admin/Provider -->
+  <div class="section-header">
+    <div>
+      <div class="section-title">Service Applications</div>
+      <div class="section-subtitle">Manage all service applications</div>
+    </div>
+  </div>
+
+  {% if application %}
+  <div class="table-container">
+    <table class="applications-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Post</th>
+          <th>Resume</th>
+          <th>Message</th>
+          <th>Applied Date</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in application %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>
+            <div class="application-post">{{ i.post }}</div>
+          </td>
+          <td>
+            {% if i.resume %}
+            <a href="{{ i.resume.url }}" target="_blank" class="btn-download">
+              <i class="fas fa-download"></i> Download
+            </a>
+            {% else %}
+            <span class="no-resume">No Resume</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="application-message" title="{{ i.message }}">
+              {{ i.message|truncatechars:80 }}
+            </div>
+          </td>
+          <td>
+            <div class="application-date">
+              <i class="fas fa-calendar"></i> {{ i.applied_date|date:"M d, Y" }}
+            </div>
+          </td>
+          <td>
+            <div class="service-title">{{ i.post.title }}</div>
+          </td>
+          <td>
+            <span class="service-category">{{ i.post.category }}</span>
+          </td>
+          <td>
+            <span class="service-status status-{{ i.post.status|lower }}">
+              <i class="fas fa-circle"></i> {{ i.post.status|title }}
+            </span>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <a
+                href="{% url 'editapply' i.id %}"
+                class="btn-action btn-edit"
+                title="Edit"
+              >
+                <i class="fas fa-edit"></i>
+              </a>
+              <a
+                href="{% url 'deleteapply' i.id %}"
+                class="btn-action btn-delete"
+                title="Delete"
+              >
+                <i class="fas fa-trash"></i>
+              </a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">
+      <i class="fas fa-file-alt"></i>
+    </div>
+    <h3>No Applications Found</h3>
+    <p>There are no service applications to display at the moment.</p>
+  </div>
+  {% endif %} {% endif %}
+</div>
+
+{% endblock body %}

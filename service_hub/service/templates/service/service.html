@@ -1,0 +1,119 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+{% include "master/messages.html" %}
+
+<div class="page-header">
+  <h2>Service Directory</h2>
+</div>
+
+<div class="filter-section">
+  <form method="GET" class="filter-form">
+    <div class="form-group">
+      <label>Search By Title</label>
+      <input type="text" name="title" value="{{title_get|default:''}}" placeholder="Search services...">
+    </div>
+
+    <div class="form-group">
+      <label>Category</label>
+      <select name="category">
+        <option value="">All Categories</option>
+        {% for i in cate %}
+        <option value="{{i.id}}" {% if cate_get == i.id|stringformat:"s" %}selected{% endif %}>
+          {{i.name}}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <input type="submit" value="Apply Filter" class="btn-filter">
+      <a href="{% url 'service' %}" class="btn-clear">Clear</a>
+    </div>
+  </form>
+</div>
+
+{% if user.user_types == "user" %}
+<a href="{% url 'addservice' %}" class="add-service-btn">+ Add New Service</a>
+{% endif %}
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Image</th>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Category</th>
+      <th>Status</th>
+      <th>Posted By</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in data %}
+    <tr>
+      <td>{{forloop.counter}}</td>
+      <td>
+        {% if i.image %}
+        <img src="{{i.image.url}}" height="50px" alt="Service Image">
+        {% else %}
+        <img src="/default/qqqq.PNG" height="50px" alt="Default Image">
+        {% endif %}
+      </td>
+      <td><strong>{{i.title}}</strong></td>
+      <td>{{i.description|truncatewords:12}}</td>
+      <td>{{i.category}}</td>
+      <td><span class="status-badge {{i.status|lower}}">{{i.status}}</span></td>
+      <td>{{i.user.full_name}}</td>
+      <td class="action-links">
+        {% if i.user == request.user or user.user_types == "admin" %}
+        <a href="{% url 'editservice' i.id %}" class="edit-link">Edit</a>
+        <a href="{% url 'deleteservice' i.id %}" class="delete-link">Delete</a>
+        {% endif %}
+
+        {% if user.user_types == "admin" %}
+        <a href="{% url 'statuschange' i.id %}" class="status-link">Change Status</a>
+        {% elif i.user == request.user and i.status != "complete" %}
+        <a href="{% url 'statuschange' i.id %}" class="status-link">Change Status</a>
+        {% endif %}
+
+        {% if user.user_types == "provider" and i.user != request.user and i.status != "complete" %}
+        <a href="{% url 'addapply' i.id %}" class="apply-link">Apply</a>
+        {% endif %}
+
+        <a href="{% url 'viewservice' i.id %}" class="view-link">View</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="8" class="no-data">No services found. Try adjusting your filters.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock body %}
+
+
+{% comment %} duita ke alada alda form eo rakha jay 
+<form action="" method="GET">
+  <label for="fname">Search By Title</label>
+ <input type="text" name="title" value="{{title_get|default:''}}" placeholder="Search services...">
+  <input type="submit" value="Search">
+</form>
+  {% comment %}ekhane default  space cotation deway search bar khali chilo{% endcomment %}
+
+{% comment %}<form method="GET">
+    <label for="category">Category</label>
+  <select id="category" name="category">
+    <option value="">Select Category</option>
+
+    {% for i in cate %}
+    <option value="{{i.id}}" {% if cate_get == i.id|stringformat:"s" %}selected{% endif %}>{{i.name}}</option>
+ {% endfor %}   
+   {% comment %} jehtu cate_get string, tai i.id ke string e convert kore compare korte hobe {% endcomment %}
+  {% comment %} </select>
+  <input type="submit" value="Submit">
+   <a href="{% url 'service'  %}">Clear</a> 
+</form> {% endcomment %}

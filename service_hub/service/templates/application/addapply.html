@@ -1,0 +1,30 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+{% include "master/messages.html" %}
+
+<div class="form-card">
+  <h2>Apply for Service</h2>
+
+  <form action="" method="POST" enctype="multipart/form-data" class="form-container">
+    {% csrf_token %}
+
+    <div class="form-field">
+      <label for="message">Application Message</label>
+      <textarea id="message" name="messages" placeholder="Why are you interested in this service? Tell us about your qualifications..." required></textarea>
+    </div>
+
+    <div class="form-field">
+      <label for="resume">Upload Resume (Optional)</label>
+      <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx">
+      <p style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">Accepted formats: PDF, DOC, DOCX</p>
+    </div>
+
+    <div class="form-actions">
+      <input type="submit" value="Submit Application" class="form-submit">
+      <a href="{% url 'service' %}" class="form-cancel">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% endblock body %}

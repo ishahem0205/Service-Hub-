@@ -1,0 +1,59 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+{% include "master/messages.html" %}
+
+<div class="page-header">
+  <h2>Application Management</h2>
+</div>
+
+<a href="{% url 'service' %}" class="add-service-btn" style="margin-bottom: 20px;">← Back to Services</a>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Service Posted By</th>
+      <th>Application Message</th>
+      <th>Resume</th>
+      <th>Applied By</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in data %}
+    <tr>
+      <td>{{i.id}}</td>
+      <td>{{i.post.user.full_name}}</td>
+      <td>{{i.message|truncatewords:15}}</td>
+      <td>
+        {% if i.resume %}
+        <a href="{{i.resume.url}}" target="_blank" class="download-link" style="color: #2980b9; font-weight: 600; text-decoration: none;">
+          📄 View Resume
+        </a>
+        {% else %}
+        <span style="color: #95a5a6;">No resume uploaded</span>
+        {% endif %}
+      </td>
+      <td>
+        <strong>{{i.provider.full_name}}</strong><br>
+        <span style="color: #7f8c8d; font-size: 13px;">@{{i.provider.username}}</span>
+      </td>
+      <td class="action-links">
+        {% if i.provider == request.user or user.user_types == "admin" %}
+        <a href="{% url 'editapply' i.id %}" class="edit-link">Edit</a>
+        <a href="{% url 'deleteapply' i.id %}" class="delete-link">Delete</a>
+        {% else %}
+        <span style="color: #95a5a6;">No actions</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6" class="no-data">No applications found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock body %}

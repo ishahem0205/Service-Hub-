@@ -1,0 +1,38 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+{% include "master/messages.html" %}
+
+<div class="form-card">
+  <h2>Update Application</h2>
+
+  <form action="" method="POST" enctype="multipart/form-data" class="form-container">
+    {% csrf_token %}
+
+    <div class="form-field">
+      <label for="message">Application Message</label>
+      <textarea id="message" name="messages" placeholder="Update your application message..." required>{{data.message}}</textarea>
+    </div>
+
+    <div class="form-field">
+      <label for="resume">Update Resume (Optional)</label>
+      <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx">
+      {% if data.resume %}
+      <div class="image-preview">
+        <a href="{{data.resume.url}}" target="_blank" download class="download-link" style="display: inline-block; margin-top: 10px; color: #2980b9; font-weight: 600;">
+          📄 Download Current Resume
+        </a>
+        <p>Upload a new file to replace the current resume</p>
+      </div>
+      {% endif %}
+      <p style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">Accepted formats: PDF, DOC, DOCX</p>
+    </div>
+
+    <div class="form-actions">
+      <input type="submit" value="Update Application" class="form-submit">
+      <a href="{% url 'profile' %}" class="form-cancel">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% endblock body %}

@@ -1,0 +1,59 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+<div class="detail-card">
+  <div class="detail-header">
+    <h2>Service Details</h2>
+  </div>
+
+  <div class="detail-image">
+    {% if data.image %}
+    <img src="{{data.image.url}}" alt="{{data.title}}">
+    {% else %}
+    <img src="/default/qqqq.PNG" alt="Default Service Image">
+    {% endif %}
+  </div>
+
+  <div class="detail-content">
+    <div class="detail-row">
+      <div class="detail-label">Title</div>
+      <div class="detail-value"><strong>{{data.title}}</strong></div>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-label">Description</div>
+      <div class="detail-value">{{data.description}}</div>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-label">Category</div>
+      <div class="detail-value">{{data.category.name}}</div>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-label">Status</div>
+      <div class="detail-value">
+        <span class="detail-status {{data.status|lower}}">{{data.status|title}}</span>
+      </div>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-label">Posted By</div>
+      <div class="detail-value">{{data.user.full_name}}</div>
+    </div>
+  </div>
+
+  <div class="detail-actions">
+    <a href="{% url 'service' %}" class="detail-btn back">← Back to Services</a>
+    
+    {% if data.user == request.user or user.user_types == "admin" %}
+    <a href="{% url 'editservice' data.id %}" class="detail-btn edit">Edit Service</a>
+    {% endif %}
+
+    {% if user.user_types == "provider" and data.user != request.user and data.status != "complete" %}
+    <a href="{% url 'addapply' data.id %}" class="detail-btn apply">Apply for Service</a>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock body %}

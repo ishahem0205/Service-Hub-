@@ -1,0 +1,15 @@
+<nav>
+  <ul>
+    <li><a href="{% url 'home' %}">Home</a></li>
+    <li><a href="{% url 'profile' %}">Profile</a></li>
+    <li><a href="{% url 'view' %}">View</a></li>
+    {% if user.user_types == "admin" %}
+    <li><a href="{% url 'cate' %}">Category</a></li>
+    {% elif user.user_types == "user" or user.user_types == "admin" %}
+    <li><a href="{% url 'apply' %}">Apply List</a></li>
+    {% endif %}
+    <li><a href="{% url 'service' %}">Service</a></li>
+    <li style="margin-left: auto;"><a href="{% url 'changepass' %}">Update Password</a></li>
+    <li><a href="{% url 'logout' %}" class="logout-btn">Logout</a></li>
+  </ul>
+</nav>

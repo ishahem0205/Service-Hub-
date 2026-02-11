@@ -1,0 +1,61 @@
+{% extends "master/base.html" %}
+{% block body %}
+<!DOCTYPE html>
+<html>
+<style>
+form {
+  border-radius: 5px;
+  background-color: #f2f2f2;
+  padding: 20px;
+}
+
+label {display: block;}
+
+input[type=text], select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input[type=submit] {
+  width: 100%;
+  background-color: #4CAF50;
+  color: white;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #45a049;
+}
+</style>
+<body>
+
+<h2>Add Your Profile Details</h2>
+
+<form action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+  <label for="lname">Bio</label>
+ <Textarea id="lname" name="bio" placeholder="Write something about you.." style="height:200px">{{data.bio}}</textarea>
+
+  <label for="lname">Image</label>
+  <input type="file" id="lname" name="image" placeholder="Your last name..">
+   {% if data.profile_pic %}
+        <img src="{{ data.profile_pic.url }}" height="50px" alt="Profile Picture">
+      {% else %}
+        No profile picture uploaded
+      {% endif %}
+
+  <input type="submit" value="Submit">
+</form>
+</body>
+</html>
+{% endblock body %}

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+/* ===== CSS Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* ===== Signup Container ===== */
+.signup-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* ===== Signup Card ===== */
+.signup-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ===== Card Header ===== */
+.card-header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    padding: 40px 30px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: rotate(30deg);
+}
+
+.card-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.card-header p {
+    font-size: 15px;
+    opacity: 0.9;
+    position: relative;
+}
+
+.logo-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 24px;
+    color: white;
+}
+
+/* ===== Card Body ===== */
+.card-body {
+    padding: 40px;
+}
+
+/* ===== Form Styling ===== */
+.form-group {
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 8px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.form-group label::before {
+    content: '•';
+    color: #3b82f6;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+    color: #334155;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+}
+
+/* ===== Select Styling ===== */
+select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23475569' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+/* ===== Messages Styling ===== */
+.messages-container {
+    margin-bottom: 24px;
+}
+
+.alert {
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    font-size: 14px;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-success {
+    background: #d1fae5;
+    color: #065f46;
+    border-left: 4px solid #10b981;
+}
+
+.alert-error {
+    background: #fee2e2;
+    color: #dc2626;
+    border-left: 4px solid #ef4444;
+}
+
+.alert-info {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-left: 4px solid #3b82f6;
+}
+
+.alert-warning {
+    background: #fef3c7;
+    color: #92400e;
+    border-left: 4px solid #f59e0b;
+}
+
+/* ===== Button Styling ===== */
+.btn-submit {
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* ===== Login Link ===== */
+.login-link {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 15px;
+}
+
+.login-link a {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.login-link a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* ===== Form Validation Styles ===== */
+.form-control.error {
+    border-color: #ef4444;
+    background: #fef2f2;
+}
+
+.form-control.success {
+    border-color: #10b981;
+    background: #f0fdf4;
+}
+
+.error-message {
+    color: #ef4444;
+    font-size: 13px;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ===== Password Strength Indicator ===== */
+.password-strength {
+    margin-top: 8px;
+}
+
+.strength-bar {
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    transition: all 0.3s;
+    border-radius: 2px;
+}
+
+.strength-text {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 576px) {
+    body {
+        padding: 10px;
+    }
+    
+    .signup-container {
+        max-width: 100%;
+    }
+    
+    .card-body {
+        padding: 30px 20px;
+    }
+    
+    .card-header {
+        padding: 30px 20px;
+    }
+    
+    .card-header h1 {
+        font-size: 28px;
+    }
+    
+    .form-control {
+        padding: 12px 14px;
+    }
+    
+    .btn-submit {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 400px) {
+    .card-header h1 {
+        font-size: 24px;
+    }
+    
+    .card-header p {
+        font-size: 14px;
+    }
+    
+    .form-group label {
+        font-size: 13px;
+    }
+    
+    .form-control {
+        font-size: 14px;
+    }
+}
+
+/* ===== Animation for form ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.signup-card {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.form-group {
+    animation: fadeIn 0.6s ease-out;
+    animation-fill-mode: both;
+}
+
+.form-group:nth-child(1) { animation-delay: 0.1s; }
+.form-group:nth-child(2) { animation-delay: 0.2s; }
+.form-group:nth-child(3) { animation-delay: 0.3s; }
+.form-group:nth-child(4) { animation-delay: 0.4s; }
+.form-group:nth-child(5) { animation-delay: 0.5s; }
+.form-group:nth-child(6) { animation-delay: 0.6s; }
+.form-group:nth-child(7) { animation-delay: 0.7s; }
+</style>
+</head>
+<body>
+
+<div class="signup-container">
+    <div class="signup-card">
+        <!-- Card Header -->
+        <div class="card-header">
+            <div class="logo-icon">
+                <i class="fas fa-cogs"></i>
+            </div>
+            <h1>Create Account</h1>
+            <p>Join ServiceHub Pro and start managing services</p>
+        </div>
+        
+        <!-- Card Body -->
+        <div class="card-body">
+            <form action="" method="POST">
+                {% csrf_token %}
+                
+                <!-- Messages -->
+                <div class="messages-container">
+                    {% include "master/messages.html" %}
+                </div>
+                
+                <!-- Full Name -->
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" 
+                           class="form-control" 
+                           id="full_name" 
+                           name="full_name" 
+                           placeholder="Enter your full name" 
+                           required>
+                </div>
+                
+                <!-- Username -->
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" 
+                           class="form-control" 
+                           id="username" 
+                           name="username" 
+                           placeholder="Choose a username" 
+                           required>
+                </div>
+                
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" 
+                           class="form-control" 
+                           id="email" 
+                           name="email" 
+                           placeholder="Enter your email" 
+                           required>
+                </div>
+                
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="psw">Password</label>
+                    <input type="password" 
+                           class="form-control" 
+                           id="psw" 
+                           name="psw" 
+                           placeholder="Create a password" 
+                           required>
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <div class="strength-text" id="strengthText">Password strength</div>
+                    </div>
+                </div>
+                
+                <!-- Confirm Password -->
+                <div class="form-group">
+                    <label for="psw_repeat">Confirm Password</label>
+                    <input type="password" 
+                           class="form-control" 
+                           id="psw_repeat" 
+                           name="psw_repeat" 
+                           placeholder="Repeat your password" 
+                           required>
+                    <div class="error-message" id="passwordMatch"></div>
+                </div>
+                
+                <!-- User Type -->
+                <div class="form-group">
+                    <label for="user_types">Account Type</label>
+                    <select class="form-control" id="user_types" name="user_types" required>
+                        <option value="" disabled selected>Select account type</option>
+                        <option value="user">Service User</option>
+                        <option value="provider">Service Provider</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                
+                <!-- Login Link -->
+                <div class="login-link">
+                    <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Password strength indicator
+    const passwordInput = document.getElementById('psw');
+    const confirmPasswordInput = document.getElementById('psw_repeat');
+    const strengthFill = document.getElementById('strengthFill');
+    const strengthText = document.getElementById('strengthText');
+    const passwordMatch = document.getElementById('passwordMatch');
+    
+    passwordInput.addEventListener('input', function() {
+        const password = this.value;
+        let strength = 0;
+        
+        // Check password strength
+        if (password.length >= 8) strength++;
+        if (/[A-Z]/.test(password)) strength++;
+        if (/[0-9]/.test(password)) strength++;
+        if (/[^A-Za-z0-9]/.test(password)) strength++;
+        
+        // Update strength bar
+        const width = strength * 25;
+        strengthFill.style.width = width + '%';
+        
+        // Update strength text and color
+        if (strength === 0) {
+            strengthFill.style.background = '#ef4444';
+            strengthText.textContent = 'Very weak';
+            strengthText.style.color = '#ef4444';
+        } else if (strength === 1) {
+            strengthFill.style.background = '#f97316';
+            strengthText.textContent = 'Weak';
+            strengthText.style.color = '#f97316';
+        } else if (strength === 2) {
+            strengthFill.style.background = '#f59e0b';
+            strengthText.textContent = 'Fair';
+            strengthText.style.color = '#f59e0b';
+        } else if (strength === 3) {
+            strengthFill.style.background = '#3b82f6';
+            strengthText.textContent = 'Good';
+            strengthText.style.color = '#3b82f6';
+        } else {
+            strengthFill.style.background = '#10b981';
+            strengthText.textContent = 'Strong';
+            strengthText.style.color = '#10b981';
+        }
+        
+        // Check password match
+        checkPasswordMatch();
+    });
+    
+    confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+    
+    function checkPasswordMatch() {
+        const password = passwordInput.value;
+        const confirmPassword = confirmPasswordInput.value;
+        
+        if (!confirmPassword) {
+            passwordMatch.textContent = '';
+            confirmPasswordInput.classList.remove('error', 'success');
+            return;
+        }
+        
+        if (password === confirmPassword) {
+            passwordMatch.innerHTML = '✓ Passwords match';
+            passwordMatch.style.color = '#10b981';
+            confirmPasswordInput.classList.remove('error');
+            confirmPasswordInput.classList.add('success');
+        } else {
+            passwordMatch.innerHTML = '✗ Passwords do not match';
+            passwordMatch.style.color = '#ef4444';
+            confirmPasswordInput.classList.remove('success');
+            confirmPasswordInput.classList.add('error');
+        }
+    }
+    
+    // Add focus effects to form inputs
+    const formControls = document.querySelectorAll('.form-control');
+    formControls.forEach(control => {
+        control.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+        
+        control.addEventListener('blur', function() {
+            this.parentElement.classList.remove('focused');
+        });
+    });
+    
+    // Form validation on submit
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function(e) {
+        const password = passwordInput.value;
+        const confirmPassword = confirmPasswordInput.value;
+        const userType = document.getElementById('user_types').value;
+        
+        // Check if passwords match
+        if (password !== confirmPassword) {
+            e.preventDefault();
+            confirmPasswordInput.focus();
+            return;
+        }
+        
+        // Check if user type is selected
+        if (!userType) {
+            e.preventDefault();
+            document.getElementById('user_types').focus();
+            return;
+        }
+    });
+</script>
+
+</body>
+</html>
